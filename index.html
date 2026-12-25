@@ -1,0 +1,28 @@
+<!doctype html>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.3"></script>
+<label><input type="checkbox" id="fix"> register --scroll-fade-block</label>
+<pre id="out"></pre>
+<div id="list" class="scroll-fade h-96 overflow-y-auto"></div>
+<script type="module">
+const res = await fetch("https://cdn.jsdelivr.net/npm/shadcn@4.24.1/dist/tailwind.css")
+const tw = document.createElement("style")
+tw.type = "text/tailwindcss"
+tw.textContent = '@import "tailwindcss";\n' + (await res.text())
+document.head.append(tw)
+
+const rule = document.createElement("style")
+document.head.append(rule)
+fix.onchange = () => {
+  rule.textContent = fix.checked
+    ? '@property --scroll-fade-block { syntax: "*"; inherits: false; }'
+    : ""
+}
+
+list.innerHTML = "<div><span>Row</span> <span>of</span> <span>text</span></div>".repeat(2000)
+list.onscroll = () =>
+  requestAnimationFrame(() => {
+    out.textContent =
+      "--scroll-fade-block on the first row: " +
+      getComputedStyle(list.firstChild).getPropertyValue("--scroll-fade-block")
+  })
+</script>
