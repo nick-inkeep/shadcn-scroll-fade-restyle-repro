@@ -5,7 +5,7 @@ A one-file page for a report to [shadcn-ui/ui](https://github.com/shadcn-ui/ui):
 Open https://nick-inkeep.github.io/shadcn-scroll-fade-restyle-repro/ or `index.html` in Chrome.
 
 1. Record a Performance trace in DevTools while you scroll the first 96px of the list.
-2. Select a "Recalculate style" event: it affects 2,001 elements, the list and its 2,000 rows.
-3. Tick the checkbox and record again: it affects 1 element.
+2. Select one of the long "Recalculate style" events: "Elements affected" is 2001, the list and its 2,000 rows.
+3. Scroll back to the top, tick the checkbox and record again: it is 1.
 
 The line above the list shows the value of `--scroll-fade-block` on the first row. It changes while you scroll with the checkbox off, because the property is inherited.
